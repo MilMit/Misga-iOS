@@ -1,0 +1,98 @@
+name: iOS build and verification
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: macos-26
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Audit rules, privacy boundary and dependencies
+        run: python3 Scripts/audit.py
+      - run: swift test
+      - name: Verify signed updates and Kotlin compatibility
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fLsS --retry 3 https://github.com/JetBrains/kotlin/releases/download/v2.2.21/kotlin-compiler-2.2.21.zip -o "$RUNNER_TEMP/kotlin.zip"
+          echo "a623871f1cd9c938946948b70ef9170879f0758043885bbd30c32f024e511714  $RUNNER_TEMP/kotlin.zip" | shasum -a 256 -c -
+          unzip -q "$RUNNER_TEMP/kotlin.zip" -d "$RUNNER_TEMP/compiler"
+          export MISGA_TRACE="$RUNNER_TEMP/upstream.trace"
+          KOTLINC="$RUNNER_TEMP/compiler/kotlinc/bin/kotlinc" python3 Scripts/kotlin-oracle.py > "$RUNNER_TEMP/kotlin.out"
+          swiftc -O SharedCore/*.swift Tests/Differential/main.swift -o "$RUNNER_TEMP/differential"
+          "$RUNNER_TEMP/differential" > "$RUNNER_TEMP/swift.out"
+          diff -u "$RUNNER_TEMP/kotlin.out" "$RUNNER_TEMP/swift.out"
+          swiftc SharedCore/*.swift App/RuleUpdater.swift Tests/Security/main.swift -o "$RUNNER_TEMP/security"
+          "$RUNNER_TEMP/security"
+      - name: Simulator acceptance
+        run: xcodebuild -scheme Misga -destination 'platform=iOS Simulator,name=iPhone 17 Pro,OS=26.5' -parallel-testing-enabled NO IPHONEOS_DEPLOYMENT_TARGET=15.0 test
+
+  build:
+    strategy:
+      matrix:
+        flavor: [Legacy, Modern]
+    runs-on: macos-26
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: Scripts/build-ipa.sh ${{ matrix.flavor }}
+      - run: Scripts/stage-deb.sh ${{ matrix.flavor }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: device-${{ matrix.flavor }}
+          path: dist/
+          if-no-files-found: error
+
+  packages:
+    needs: [verify, build]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: device-*
+          merge-multiple: true
+          path: dist
+      - name: Package and inspect Sileo repositories
+        run: |
+          for scheme in legacy rootful rootless; do Scripts/package-deb.sh "$scheme"; done
+          python3 Scripts/sileo-index.py
+          python3 Scripts/release-files.py
+          cd dist && sha256sum -c SHA256SUMS.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Misga-1.0.0
+          path: |
+            dist/*
+            !dist/*-app.tar.gz
+          if-no-files-found: error
+
+  release:
+    needs: packages
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: Misga-1.0.0
+          path: dist
+      - name: Stage verified tag release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          test "$TAG" = v1.0.0
+          cd dist && sha256sum -c SHA256SUMS.txt
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --draft --title "Misga $TAG" --notes-file RELEASE_NOTES.md *.ipa *.deb *.json SHA256SUMS.txt RELEASE_NOTES.md

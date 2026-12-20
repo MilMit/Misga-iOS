@@ -1,0 +1,10 @@
+Package: com.milmit.misga
+Name: Misga
+Version: 1.0.0
+Architecture: iphoneos-arm
+Section: Utilities
+Maintainer: MilMit
+Author: MilMit and Misga contributors
+Depends: firmware (>= @MINIMUM@), uikittools
+Description: Offline Persian SMS filtering with IdentityLookup.
+ فیلتر آفلاین پیامک‌های فارسی با افزونهٔ بومی iOS.
