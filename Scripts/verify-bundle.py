@@ -11,7 +11,7 @@ extension = app / 'PlugIns/MessageFilter.appex'
 def inspect(bundle):
     info = plistlib.loads((bundle/'Info.plist').read_bytes())
     assert info['MinimumOSVersion'] == minimum, info
-    assert info['CFBundleShortVersionString'] == '1.0.1' and info['CFBundleVersion'] == '2'
+    assert info['CFBundleShortVersionString'] == '1.0.2' and info['CFBundleVersion'] == '3'
     binary = bundle/info['CFBundleExecutable']
     assert subprocess.check_output(['xcrun','lipo','-archs',binary],text=True).strip() == 'arm64'
     version = subprocess.check_output(['xcrun','vtool','-show-build',binary],text=True)

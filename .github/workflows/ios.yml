@@ -93,7 +93,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
         run: |
-          test "$TAG" = v1.0.1
+          test "$TAG" = v1.0.2
           cd dist && sha256sum -c SHA256SUMS.txt
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             echo "Release already exists for $TAG. Preserving its verified assets."

@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.1
+## 1.0.2
 
 Fixes the iOS 12 dyld launch failure by disabling chained fixups in Legacy app and extension binaries.
 
