@@ -95,4 +95,8 @@ jobs:
         run: |
           test "$TAG" = v1.0.0
           cd dist && sha256sum -c SHA256SUMS.txt
-          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --draft --title "Misga $TAG" --notes-file RELEASE_NOTES.md *.ipa *.deb *.json SHA256SUMS.txt RELEASE_NOTES.md
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release already exists for $TAG. Preserving its verified assets."
+            exit 0
+          fi
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --draft --title "Misga $TAG" --notes-file RELEASE_NOTES.md *.ipa *.deb *.json Misga-Sileo.zip SHA256SUMS.txt RELEASE_NOTES.md

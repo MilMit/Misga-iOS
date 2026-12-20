@@ -38,4 +38,11 @@ bom=dict(bomFormat='CycloneDX',specVersion='1.6',version=1,serialNumber='urn:uui
          metadata=dict(component=dict(type='application',name='Misga-iOS',version='1.0.0')),components=components)
 (root/'SBOM.json').write_text(json.dumps(bom,indent=2)+'\n')
 names.append('SBOM.json')
+index = root/'sileo'
+with zipfile.ZipFile(root/'Misga-Sileo.zip','w',zipfile.ZIP_DEFLATED) as archive:
+    for suite in ['legacy','rootful','rootless']:
+        assert (index/suite/'Release').is_file() and (index/suite/'Packages').is_file()
+        for file in sorted((index/suite).iterdir()):
+            archive.write(file,file.relative_to(index))
+names.append('Misga-Sileo.zip')
 (root/'SHA256SUMS.txt').write_text(''.join(hashlib.sha256((root/name).read_bytes()).hexdigest()+'  '+name+'\n' for name in names))
