@@ -16,6 +16,10 @@ def inspect(bundle):
     assert subprocess.check_output(['xcrun','lipo','-archs',binary],text=True).strip() == 'arm64'
     version = subprocess.check_output(['xcrun','vtool','-show-build',binary],text=True)
     assert re.search(r'platform\s+IOS\b',version) and re.search(r'minos\s+'+re.escape(minimum)+r'\b',version),version
+    load_commands = subprocess.check_output(['otool','-l',binary],text=True)
+    assert 'cmd LC_DYLD_INFO_ONLY' in load_commands or 'cmd LC_DYLD_INFO\n' in load_commands, 'Legacy dyld info is missing'
+    if float(minimum) < 13:
+        assert 'cmd LC_DYLD_CHAINED_FIXUPS' not in load_commands
     deps = subprocess.check_output(['otool','-L',binary],text=True)
     for line in deps.splitlines()[1:]:
         path = line.strip().split(' (')[0]
