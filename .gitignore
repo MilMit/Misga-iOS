@@ -68,3 +68,13 @@ Thumbs.db
 /captures/
 
 .kotlin/
+
+.build/
+DerivedData/
+dist/
+xcuserdata/
+*.xcuserstate
+*.p12
+*.mobileprovision
+*.pem
+!/Rules/rules-public.pem

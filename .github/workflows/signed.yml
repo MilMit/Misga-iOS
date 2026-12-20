@@ -1,0 +1,51 @@
+name: Provisioned IPA
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  sign:
+    runs-on: macos-26
+    environment: ios-signing
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Import signing material and archive
+        env:
+          CERT_P12: ${{ secrets.IOS_CERT_P12_BASE64 }}
+          CERT_PASSWORD: ${{ secrets.IOS_CERT_PASSWORD }}
+          HOST_PROFILE: ${{ secrets.IOS_HOST_PROFILE_BASE64 }}
+          EXTENSION_PROFILE: ${{ secrets.IOS_EXTENSION_PROFILE_BASE64 }}
+          TEAM_ID: ${{ vars.TEAM_ID }}
+          SIGN_IDENTITY: ${{ vars.SIGN_IDENTITY }}
+          EXPORT_METHOD: ${{ vars.EXPORT_METHOD }}
+          MISGA_BUNDLE_ID: ${{ vars.MISGA_BUNDLE_ID }}
+          MISGA_APP_GROUP: ${{ vars.MISGA_APP_GROUP }}
+        run: |
+          set -euo pipefail
+          umask 077
+          dir=$(mktemp -d)
+          keychain="$dir/build.keychain-db"
+          password=$(openssl rand -hex 32)
+          trap 'security delete-keychain "$keychain" || true; rm -rf "$dir"' EXIT
+          security create-keychain -p "$password" "$keychain"
+          security unlock-keychain -p "$password" "$keychain"
+          security list-keychains -d user -s "$keychain" login.keychain-db
+          echo "$CERT_P12" | base64 -D > "$dir/key.p12"
+          security import "$dir/key.p12" -k "$keychain" -P "$CERT_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple: -s -k "$password" "$keychain" >/dev/null
+          profiles="$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"
+          mkdir -p "$profiles"
+          for kind in HOST_PROFILE EXTENSION_PROFILE; do
+            echo "${!kind}" | base64 -D > "$dir/$kind.mobileprovision"
+            security cms -D -i "$dir/$kind.mobileprovision" > "$dir/profile.plist"
+            uuid=$(/usr/libexec/PlistBuddy -c 'Print UUID' "$dir/profile.plist")
+            cp "$dir/$kind.mobileprovision" "$profiles/$uuid.mobileprovision"
+            if [[ "$kind" = HOST_PROFILE ]]; then export APP_PROFILE="$uuid"; else export EXT_PROFILE="$uuid"; fi
+          done
+          Scripts/signed-archive.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: provisioned-IPA
+          path: dist/Misga-iOS-Signed.ipa
+          if-no-files-found: error

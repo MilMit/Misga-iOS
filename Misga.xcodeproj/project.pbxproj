@@ -1,0 +1,661 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		02F48AB532605C8D7119B0B7 /* Normalization.swift in Sources */ = {isa = PBXBuildFile; fileRef = 423D6D3B4693883EA848D4DC /* Normalization.swift */; };
+		0789745A053EEB293CE9902D /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = E125B03FDD9703D9EC2E524C /* AppDelegate.swift */; };
+		22ADFB8E2A1852C77AD6D56F /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 9A9CE30458755A106CC2509F /* Localizable.strings */; };
+		29CDC9A96BC31CF085F25DFA /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B7B5B8E4B4C31A4E330BCC9 /* Models.swift */; };
+		314FE2259BE825405F190D6B /* Dashboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC56F2BE5E42BC8EC016FB14 /* Dashboard.swift */; };
+		374BB5CA543D3796C39ED38E /* Misga-Rules.json in Resources */ = {isa = PBXBuildFile; fileRef = CBF510EAD801E0CD1FE788E8 /* Misga-Rules.json */; };
+		38828CD2B44E46349D5E98B2 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B7B5B8E4B4C31A4E330BCC9 /* Models.swift */; };
+		39F3B5FA70F5CECE41253D8A /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = EE3A4145083C5C5015C09CA4 /* LaunchScreen.storyboard */; };
+		6155AFC3EB92CB119C30B8CF /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0214A0BC746408AE551889F0 /* Foundation.framework */; };
+		67C4DA14C1FC155E45FCFEEE /* FilterEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = B51DA869E8794994FA08876D /* FilterEngine.swift */; };
+		74B18DDA5B8FB5AB21FFF36F /* MessageFilterExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF7600D5851D63C0FD002EF8 /* MessageFilterExtension.swift */; };
+		8145CD0A1E62D16942C8252E /* Normalization.swift in Sources */ = {isa = PBXBuildFile; fileRef = 423D6D3B4693883EA848D4DC /* Normalization.swift */; };
+		88EBEA286C619EBF36655D8B /* FilterEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = B51DA869E8794994FA08876D /* FilterEngine.swift */; };
+		8D885901904405682B2F78DB /* Misga-Rules.json in Resources */ = {isa = PBXBuildFile; fileRef = CBF510EAD801E0CD1FE788E8 /* Misga-Rules.json */; };
+		A693285D147A0BCBE94AC9D4 /* SmokeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6F85C58EB0F70F069DCDFA4 /* SmokeTests.swift */; };
+		A6C491F4BD4116127C7A3CA3 /* rules-public.x963 in Resources */ = {isa = PBXBuildFile; fileRef = 1AC489CDE9F516C3ED70148D /* rules-public.x963 */; };
+		CB338EF53EA767BB795968F4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5B0DFE2F95705C444403E384 /* Assets.xcassets */; };
+		D7134C8B4501307E2B2D741E /* Storage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BEEF04727A884A6140FAD9C /* Storage.swift */; };
+		DFBF653710AE3754DC27891F /* RuleUpdater.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C0B99519D1D98B7A4FEBAF2 /* RuleUpdater.swift */; };
+		E35100128BCC73A653248F23 /* MessageFilter.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = C2E0A639FE4F9463AC231415 /* MessageFilter.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		E41BC5020CCF9D5A27953AC9 /* Storage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BEEF04727A884A6140FAD9C /* Storage.swift */; };
+		F7E6EEB94C3017362F75341B /* RuleEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D9A9A8AE3D36B57B8641867 /* RuleEditor.swift */; };
+		FFF4D5A0128CD71E8D040DB1 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0214A0BC746408AE551889F0 /* Foundation.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		04ED53990272FDCCBCBB5C07 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6F6F1519747C17AE179746E5 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 19173F9D74D5ED28F09E0E87;
+			remoteInfo = Misga;
+		};
+		37BBEB7FC83089EE67773E24 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6F6F1519747C17AE179746E5 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 9BADE7C63BAB354B6576D0E3;
+			remoteInfo = MessageFilter;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		1BA196ED5A923A0675F50715 /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				E35100128BCC73A653248F23 /* MessageFilter.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0214A0BC746408AE551889F0 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
+		0B7B5B8E4B4C31A4E330BCC9 /* Models.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		1A8995C65C2970D544CD723F /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		1AC489CDE9F516C3ED70148D /* rules-public.x963 */ = {isa = PBXFileReference; includeInIndex = 1; path = "rules-public.x963"; sourceTree = "<group>"; };
+		423D6D3B4693883EA848D4DC /* Normalization.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Normalization.swift; sourceTree = "<group>"; };
+		5B0DFE2F95705C444403E384 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		5BEEF04727A884A6140FAD9C /* Storage.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Storage.swift; sourceTree = "<group>"; };
+		6C0B99519D1D98B7A4FEBAF2 /* RuleUpdater.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RuleUpdater.swift; sourceTree = "<group>"; };
+		6D9A9A8AE3D36B57B8641867 /* RuleEditor.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RuleEditor.swift; sourceTree = "<group>"; };
+		76D7F9DCFBF7821E0A21CF41 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		7CCC99389515F2DD9A7BEAD6 /* fa */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = fa; path = fa.lproj/Localizable.strings; sourceTree = "<group>"; };
+		81EB81BE811B8C3A7689F082 /* Misga.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = Misga.entitlements; sourceTree = "<group>"; };
+		A1C0C2CB264EEB562BAF4BA6 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A65B451F3D4C647BD2C3D845 /* en */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		AC56F2BE5E42BC8EC016FB14 /* Dashboard.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Dashboard.swift; sourceTree = "<group>"; };
+		B51DA869E8794994FA08876D /* FilterEngine.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FilterEngine.swift; sourceTree = "<group>"; };
+		B6F85C58EB0F70F069DCDFA4 /* SmokeTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SmokeTests.swift; path = Tests/UI/SmokeTests.swift; sourceTree = "<group>"; };
+		BF7600D5851D63C0FD002EF8 /* MessageFilterExtension.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MessageFilterExtension.swift; sourceTree = "<group>"; };
+		C2E0A639FE4F9463AC231415 /* MessageFilter.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MessageFilter.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		CBF510EAD801E0CD1FE788E8 /* Misga-Rules.json */ = {isa = PBXFileReference; includeInIndex = 1; name = "Misga-Rules.json"; path = "Rules/Misga-Rules.json"; sourceTree = "<group>"; };
+		CF83E95BED637C45481EFFDA /* Misga.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = Misga.entitlements; sourceTree = "<group>"; };
+		DDC271E24AA1EAEAEC12F6C3 /* MisgaUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MisgaUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		E125B03FDD9703D9EC2E524C /* AppDelegate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		EE3A4145083C5C5015C09CA4 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
+		F18C26B7F5ED412099F83851 /* Misga.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Misga.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		410044F80AE4682600436A7E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FFF4D5A0128CD71E8D040DB1 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		49F1F397F1454872D824096D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		993263F0BE04CFAB5C8FBC21 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6155AFC3EB92CB119C30B8CF /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		32623877102D03A54034522F /* SharedCore */ = {
+			isa = PBXGroup;
+			children = (
+				B51DA869E8794994FA08876D /* FilterEngine.swift */,
+				0B7B5B8E4B4C31A4E330BCC9 /* Models.swift */,
+				423D6D3B4693883EA848D4DC /* Normalization.swift */,
+				5BEEF04727A884A6140FAD9C /* Storage.swift */,
+			);
+			name = SharedCore;
+			path = SharedCore;
+			sourceTree = "<group>";
+		};
+		4BB61626BB55883DBACF572A /* MessageFilterExtension */ = {
+			isa = PBXGroup;
+			children = (
+				BF7600D5851D63C0FD002EF8 /* MessageFilterExtension.swift */,
+				1A8995C65C2970D544CD723F /* Info.plist */,
+				81EB81BE811B8C3A7689F082 /* Misga.entitlements */,
+			);
+			name = MessageFilterExtension;
+			path = MessageFilterExtension;
+			sourceTree = "<group>";
+		};
+		5420B6297F75AE4ACCF81131 = {
+			isa = PBXGroup;
+			children = (
+				757A37E00077DBFA4437AD19 /* Products */,
+				9A4D802015CA9A12524583D5 /* Frameworks */,
+				32623877102D03A54034522F /* SharedCore */,
+				964AC8DFE1240F6C104C2AAC /* App */,
+				4BB61626BB55883DBACF572A /* MessageFilterExtension */,
+				CBF510EAD801E0CD1FE788E8 /* Misga-Rules.json */,
+				B6F85C58EB0F70F069DCDFA4 /* SmokeTests.swift */,
+			);
+			sourceTree = "<group>";
+		};
+		57328F83D8E5C1C34A1168E1 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				0214A0BC746408AE551889F0 /* Foundation.framework */,
+				76D7F9DCFBF7821E0A21CF41 /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		757A37E00077DBFA4437AD19 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F18C26B7F5ED412099F83851 /* Misga.app */,
+				C2E0A639FE4F9463AC231415 /* MessageFilter.appex */,
+				DDC271E24AA1EAEAEC12F6C3 /* MisgaUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		964AC8DFE1240F6C104C2AAC /* App */ = {
+			isa = PBXGroup;
+			children = (
+				E125B03FDD9703D9EC2E524C /* AppDelegate.swift */,
+				AC56F2BE5E42BC8EC016FB14 /* Dashboard.swift */,
+				6D9A9A8AE3D36B57B8641867 /* RuleEditor.swift */,
+				6C0B99519D1D98B7A4FEBAF2 /* RuleUpdater.swift */,
+				A1C0C2CB264EEB562BAF4BA6 /* Info.plist */,
+				CF83E95BED637C45481EFFDA /* Misga.entitlements */,
+				EE3A4145083C5C5015C09CA4 /* LaunchScreen.storyboard */,
+				5B0DFE2F95705C444403E384 /* Assets.xcassets */,
+				1AC489CDE9F516C3ED70148D /* rules-public.x963 */,
+				9A9CE30458755A106CC2509F /* Localizable.strings */,
+			);
+			name = App;
+			path = App;
+			sourceTree = "<group>";
+		};
+		9A4D802015CA9A12524583D5 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				57328F83D8E5C1C34A1168E1 /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		19173F9D74D5ED28F09E0E87 /* Misga */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0E615E883A43356BC2B6282B /* Build configuration list for PBXNativeTarget "Misga" */;
+			buildPhases = (
+				0133121F021794D830932F7D /* Sources */,
+				410044F80AE4682600436A7E /* Frameworks */,
+				A5AD791385B7B38B4EE10F0B /* Resources */,
+				1BA196ED5A923A0675F50715 /* Embed App Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				80DFA1BE0953D782F3E3FD3D /* PBXTargetDependency */,
+			);
+			name = Misga;
+			productName = Misga;
+			productReference = F18C26B7F5ED412099F83851 /* Misga.app */;
+			productType = "com.apple.product-type.application";
+		};
+		285C4A2E071F2315D796BE88 /* MisgaUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = EBF267C62B7B11278E7DCDA2 /* Build configuration list for PBXNativeTarget "MisgaUITests" */;
+			buildPhases = (
+				94C6A32097BE978C797C539C /* Sources */,
+				49F1F397F1454872D824096D /* Frameworks */,
+				8CDAD055A0613E7D11F6F4BD /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				06A78E0771EDC98B2BE480D5 /* PBXTargetDependency */,
+			);
+			name = MisgaUITests;
+			productName = MisgaUITests;
+			productReference = DDC271E24AA1EAEAEC12F6C3 /* MisgaUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		9BADE7C63BAB354B6576D0E3 /* MessageFilter */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E9B51ECCBF39DB599099724C /* Build configuration list for PBXNativeTarget "MessageFilter" */;
+			buildPhases = (
+				CA0FD80B7A590DC5D52A4D3A /* Sources */,
+				993263F0BE04CFAB5C8FBC21 /* Frameworks */,
+				95ECAC94B630FC4EBBD00E58 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MessageFilter;
+			productName = MessageFilter;
+			productReference = C2E0A639FE4F9463AC231415 /* MessageFilter.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		6F6F1519747C17AE179746E5 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = D2E6F5D2061BE46CFBF9C858 /* Build configuration list for PBXProject "Misga" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				fa,
+				Base,
+			);
+			mainGroup = 5420B6297F75AE4ACCF81131;
+			minimizedProjectReferenceProxies = 0;
+			preferredProjectObjectVersion = 100;
+			productRefGroup = 757A37E00077DBFA4437AD19 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				19173F9D74D5ED28F09E0E87 /* Misga */,
+				9BADE7C63BAB354B6576D0E3 /* MessageFilter */,
+				285C4A2E071F2315D796BE88 /* MisgaUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		8CDAD055A0613E7D11F6F4BD /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		95ECAC94B630FC4EBBD00E58 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8D885901904405682B2F78DB /* Misga-Rules.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A5AD791385B7B38B4EE10F0B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				39F3B5FA70F5CECE41253D8A /* LaunchScreen.storyboard in Resources */,
+				CB338EF53EA767BB795968F4 /* Assets.xcassets in Resources */,
+				A6C491F4BD4116127C7A3CA3 /* rules-public.x963 in Resources */,
+				22ADFB8E2A1852C77AD6D56F /* Localizable.strings in Resources */,
+				374BB5CA543D3796C39ED38E /* Misga-Rules.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0133121F021794D830932F7D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				88EBEA286C619EBF36655D8B /* FilterEngine.swift in Sources */,
+				38828CD2B44E46349D5E98B2 /* Models.swift in Sources */,
+				02F48AB532605C8D7119B0B7 /* Normalization.swift in Sources */,
+				E41BC5020CCF9D5A27953AC9 /* Storage.swift in Sources */,
+				0789745A053EEB293CE9902D /* AppDelegate.swift in Sources */,
+				314FE2259BE825405F190D6B /* Dashboard.swift in Sources */,
+				F7E6EEB94C3017362F75341B /* RuleEditor.swift in Sources */,
+				DFBF653710AE3754DC27891F /* RuleUpdater.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		94C6A32097BE978C797C539C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A693285D147A0BCBE94AC9D4 /* SmokeTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CA0FD80B7A590DC5D52A4D3A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				67C4DA14C1FC155E45FCFEEE /* FilterEngine.swift in Sources */,
+				29CDC9A96BC31CF085F25DFA /* Models.swift in Sources */,
+				8145CD0A1E62D16942C8252E /* Normalization.swift in Sources */,
+				D7134C8B4501307E2B2D741E /* Storage.swift in Sources */,
+				74B18DDA5B8FB5AB21FFF36F /* MessageFilterExtension.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		06A78E0771EDC98B2BE480D5 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = Misga;
+			target = 19173F9D74D5ED28F09E0E87 /* Misga */;
+			targetProxy = 04ED53990272FDCCBCBB5C07 /* PBXContainerItemProxy */;
+		};
+		80DFA1BE0953D782F3E3FD3D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = MessageFilter;
+			target = 9BADE7C63BAB354B6576D0E3 /* MessageFilter */;
+			targetProxy = 37BBEB7FC83089EE67773E24 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		9A9CE30458755A106CC2509F /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				A65B451F3D4C647BD2C3D845 /* en */,
+				7CCC99389515F2DD9A7BEAD6 /* fa */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		35E1F0F8D9A015788487FA8C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = MessageFilterExtension/Misga.entitlements;
+				CURRENT_PROJECT_VERSION = 3;
+				INFOPLIST_FILE = MessageFilterExtension/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				MARKETING_VERSION = 1.0.2;
+				MISGA_APP_GROUP = "group.$(MISGA_BUNDLE_ID)";
+				MISGA_BUNDLE_ID = net.milmit.misga;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(MISGA_BUNDLE_ID).messagefilter";
+				PROVISIONING_PROFILE_SPECIFIER = "$(MISGA_EXTENSION_PROFILE)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		3D5DEEBE3E307C82ACB4C2A4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = App/Misga.entitlements;
+				CURRENT_PROJECT_VERSION = 3;
+				INFOPLIST_FILE = App/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				MARKETING_VERSION = 1.0.2;
+				MISGA_APP_GROUP = "group.$(MISGA_BUNDLE_ID)";
+				MISGA_BUNDLE_ID = net.milmit.misga;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(MISGA_BUNDLE_ID)";
+				PROVISIONING_PROFILE_SPECIFIER = "$(MISGA_HOST_PROFILE)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		5EE1CAC796EC7C5F11C781F0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		5FD0B59C070CC2D7772FAF35 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = net.milmit.misga.uitests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Misga;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		BBBDC4E9FF9E08F63AB4A4AF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = App/Misga.entitlements;
+				CURRENT_PROJECT_VERSION = 3;
+				INFOPLIST_FILE = App/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				MARKETING_VERSION = 1.0.2;
+				MISGA_APP_GROUP = "group.$(MISGA_BUNDLE_ID)";
+				MISGA_BUNDLE_ID = net.milmit.misga;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(MISGA_BUNDLE_ID)";
+				PROVISIONING_PROFILE_SPECIFIER = "$(MISGA_HOST_PROFILE)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		DEAA19197612B12C26B828F8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = MessageFilterExtension/Misga.entitlements;
+				CURRENT_PROJECT_VERSION = 3;
+				INFOPLIST_FILE = MessageFilterExtension/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				MARKETING_VERSION = 1.0.2;
+				MISGA_APP_GROUP = "group.$(MISGA_BUNDLE_ID)";
+				MISGA_BUNDLE_ID = net.milmit.misga;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(MISGA_BUNDLE_ID).messagefilter";
+				PROVISIONING_PROFILE_SPECIFIER = "$(MISGA_EXTENSION_PROFILE)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		E192AB78410FE3D31145AD20 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = net.milmit.misga.uitests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Misga;
+			};
+			name = Debug;
+		};
+		E44AAD7FFE7244D9F2C2B28E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0E615E883A43356BC2B6282B /* Build configuration list for PBXNativeTarget "Misga" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BBBDC4E9FF9E08F63AB4A4AF /* Release */,
+				3D5DEEBE3E307C82ACB4C2A4 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D2E6F5D2061BE46CFBF9C858 /* Build configuration list for PBXProject "Misga" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E44AAD7FFE7244D9F2C2B28E /* Debug */,
+				5EE1CAC796EC7C5F11C781F0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E9B51ECCBF39DB599099724C /* Build configuration list for PBXNativeTarget "MessageFilter" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DEAA19197612B12C26B828F8 /* Release */,
+				35E1F0F8D9A015788487FA8C /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		EBF267C62B7B11278E7DCDA2 /* Build configuration list for PBXNativeTarget "MisgaUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5FD0B59C070CC2D7772FAF35 /* Release */,
+				E192AB78410FE3D31145AD20 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 6F6F1519747C17AE179746E5 /* Project object */;
+}
