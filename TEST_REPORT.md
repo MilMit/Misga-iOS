@@ -1,4 +1,4 @@
-# Verification for iOS 1.0.0
+# Verification for iOS 1.0.1
 
 | Check | Local result |
 | --- | --- |
@@ -11,3 +11,7 @@
 | Physical hardware verification | Pending |
 
 The compiled extension is bundled under Payload/Misga.app/PlugIns/MessageFilter.appex. Tests of the host on a simulator do not exercise a carrier SMS or prove that a provisioned device grants the extension access to the App Group. See COMPATIBILITY.md and CHIMERA.md for the remaining acceptance cases.
+
+## iOS 12 launch crash and correction
+
+The iPhone 5s crash report showed DYLD, missing LC_DYLD_INFO load command. The Legacy build now passes -Wl,-no_fixup_chains. The rebuilt host and extension both contain LC_DYLD_INFO_ONLY, target iOS 12.0 and use ARM64. The revised IPA ZIP and bundle validation passed. A rootful package has been rebuilt. Confirming that the corrected app opens on the phone is the remaining device step.

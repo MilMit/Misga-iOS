@@ -21,7 +21,7 @@ enum RuleUpdater {
         else { throw DataIssue.signature }
         let manifest = try JSONDecoder().decode(RuleManifest.self, from: envelope.payload)
         guard manifest.schema == 1, let minimum = SemanticVersion(manifest.minimumApp),
-              minimum <= SemanticVersion("1.0.0")!, SemanticVersion(manifest.version) != nil else { throw DataIssue.version }
+              minimum <= SemanticVersion(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0.0")!, SemanticVersion(manifest.version) != nil else { throw DataIssue.version }
         return manifest
     }
     static func verifyPack(_ bytes: Data, manifest: RuleManifest) throws -> RulePack {
