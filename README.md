@@ -2,6 +2,11 @@
 
 Misga is an offline Persian SMS/MMS filter for unknown senders. The UIKit app configures the IdentityLookup extension and includes a local Test Lab. The maintained Android source and its original credits are preserved in [Upstream/Android](Upstream/Android/README.md). [فارسی](README.fa.md)
 
+<p align="center">
+  <img src="Screenshots/home.png" alt="Misga home screen on the iPhone 17 Pro simulator" width="280">
+  <img src="Screenshots/filter-studio.png" alt="Misga Filter Studio on the iPhone 17 Pro simulator" width="280">
+</p>
+
 [Download the iOS release](https://github.com/MilMit/Misga-iOS/releases/latest). Legacy targets iOS 12 and Modern targets iOS 15. Both build ARM64 device binaries. The release includes unsigned IPAs and three Debian packages. Hardware verification is pending. [Installation](INSTALLATION.md) · [Build](BUILD.md) · [Test results](TEST_REPORT.md)
 
 ## Using the filter

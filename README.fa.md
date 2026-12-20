@@ -1,6 +1,13 @@
 # میسگا برای iOS
 
-میسگا پیامک فارسی فرستنده‌های ناشناس را روی گوشی بررسی می‌کند. ۳۴ قانون اصلی اندروید و ۹ قانون تکمیلی همراه برنامه‌اند. برنامه با UIKit و افزونهٔ IdentityLookup ساخته شده و پیامک را برای تحلیل ارسال نمی‌کند. [دریافت آخرین نسخه](https://github.com/MilMit/Misga-iOS/releases/latest)
+میسگا پیامک فارسی فرستنده‌های ناشناس را روی گوشی بررسی می‌کند. ۳۴ قانون اصلی اندروید و ۹ قانون تکمیلی همراه برنامه‌اند. برنامه با UIKit و افزونهٔ IdentityLookup ساخته شده و پیامک را برای تحلیل ارسال نمی‌کند.
+
+<p align="center">
+  <img src="Screenshots/home.png" alt="صفحهٔ اصلی میسگا در شبیه‌ساز iPhone 17 Pro" width="280">
+  <img src="Screenshots/filter-studio.png" alt="کارگاه قوانین در شبیه‌ساز iPhone 17 Pro" width="280">
+</p>
+
+[دریافت آخرین نسخه](https://github.com/MilMit/Misga-iOS/releases/latest)
 
 ## نصب و استفاده
 

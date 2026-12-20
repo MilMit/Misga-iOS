@@ -45,3 +45,26 @@ extension SmokeTests {
         XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", "Sender preference")).firstMatch.waitForExistence(timeout: 5))
     }
 }
+
+extension SmokeTests {
+    func testCaptureREADMEViews() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-AppleLanguages","(en)","-AppleLocale","en_US"]
+        app.launch()
+        func capture(_ name: String) {
+            let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+            attachment.name = name
+            attachment.lifetime = .keepAlways
+            add(attachment)
+        }
+        if app.navigationBars["Setup guide"].waitForExistence(timeout: 8) {
+            capture("Setup Guide")
+            app.navigationBars.buttons.element(boundBy: 0).tap()
+        }
+        XCTAssertTrue(app.navigationBars["Misga"].waitForExistence(timeout: 8))
+        capture("Home")
+        app.staticTexts["Filter Studio"].tap()
+        XCTAssertTrue(app.navigationBars["Filter Studio"].waitForExistence(timeout: 5))
+        capture("Filter Studio")
+    }
+}

@@ -1,6 +1,7 @@
 import UIKit
 
 func L(_ key: String) -> String { NSLocalizedString(key, comment: "") }
+let appVersion = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0.0"
 var usesPersian: Bool { Bundle.main.preferredLocalizations.first == "fa" }
 func ruleName(_ rule: FilterRule) -> String { usesPersian && !rule.nameFA.isEmpty ? rule.nameFA : rule.name }
 

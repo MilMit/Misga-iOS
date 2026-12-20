@@ -66,7 +66,7 @@ final class Dashboard: UITableViewController, UISearchResultsUpdating, UIDocumen
         let settings = state.snapshot.settings
         switch page {
         case .home:
-            line("Misga 1.0.0", L("Rule database") + " " + state.pack.version)
+            line(L("App version") + " " + appVersion, L("Rule database") + " " + state.pack.version)
             let active = state.rules.filter(\.enabled).count
             line(L("Enabled") + " · \(active)", L("Disabled") + " · \(state.rules.count - active)")
             line(L(settings.mode.rawValue), L(state.store.url == nil ? "Built-in rules only" : "Shared settings available"))
@@ -119,7 +119,7 @@ final class Dashboard: UITableViewController, UISearchResultsUpdating, UIDocumen
             line(L("Extension selection"), L("Verify in Messages settings"))
             line(L("Export diagnostics")) { [weak self] in self?.export("Diagnostics") }
         case .about:
-            line("Misga 1.0.0 (1)", "MilMit · GPL-3.0-only")
+            line(L("App version") + " " + appVersion, "MilMit · GPL-3.0-only")
             line("mirarr-app/Misga", L("Original Android application and Persian rules"))
         }
         if #available(iOS 13, *) {} else {
